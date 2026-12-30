@@ -1,0 +1,234 @@
+{
+ "questions": 2000,
+ "images": 100,
+ "runs": [
+  {
+   "name": "most-frequent",
+   "accuracy": 0.559,
+   "interval_95": [
+    0.5385,
+    0.5805
+   ],
+   "accuracy_by_type": {
+    "comp": 0.6739,
+    "count": 0.2184,
+    "presence": 0.7603,
+    "rural_urban": 0.5455
+   }
+  },
+  {
+   "name": "zero-shot",
+   "accuracy": 0.464,
+   "interval_95": [
+    0.4426,
+    0.4855
+   ],
+   "accuracy_by_type": {
+    "comp": 0.6586,
+    "count": 0.22,
+    "presence": 0.4521,
+    "rural_urban": 0.5909
+   }
+  },
+  {
+   "name": "lora-1pct",
+   "accuracy": 0.703,
+   "interval_95": [
+    0.6845,
+    0.7207
+   ],
+   "accuracy_by_type": {
+    "comp": 0.8904,
+    "count": 0.3268,
+    "presence": 0.8493,
+    "rural_urban": 0.5455
+   }
+  },
+  {
+   "name": "lora-10pct",
+   "accuracy": 0.846,
+   "interval_95": [
+    0.8282,
+    0.8625
+   ],
+   "accuracy_by_type": {
+    "comp": 0.9236,
+    "count": 0.6782,
+    "presence": 0.9178,
+    "rural_urban": 0.8182
+   },
+   "median_seconds_per_question": 0.404,
+   "gpu": "Quadro RTX 4000"
+  }
+ ],
+ "gains": [
+  {
+   "run": "zero-shot",
+   "over": "most-frequent",
+   "difference": -0.095,
+   "interval_95": [
+    -0.1229,
+    -0.0682
+   ]
+  },
+  {
+   "run": "lora-1pct",
+   "over": "zero-shot",
+   "difference": 0.239,
+   "interval_95": [
+    0.2128,
+    0.2647
+   ]
+  },
+  {
+   "run": "lora-10pct",
+   "over": "lora-1pct",
+   "difference": 0.143,
+   "interval_95": [
+    0.1238,
+    0.164
+   ]
+  }
+ ],
+ "focus": "lora-10pct",
+ "answers": {
+  "comp": [
+   {
+    "true": "no",
+    "predicted": "no",
+    "questions": 501
+   },
+   {
+    "true": "no",
+    "predicted": "yes",
+    "questions": 28
+   },
+   {
+    "true": "yes",
+    "predicted": "no",
+    "questions": 32
+   },
+   {
+    "true": "yes",
+    "predicted": "yes",
+    "questions": 224
+   }
+  ],
+  "count": [
+   {
+    "true": "0",
+    "predicted": "0",
+    "questions": 125
+   },
+   {
+    "true": "0",
+    "predicted": "1-10",
+    "questions": 28
+   },
+   {
+    "true": "1-10",
+    "predicted": "0",
+    "questions": 19
+   },
+   {
+    "true": "1-10",
+    "predicted": "1-10",
+    "questions": 103
+   },
+   {
+    "true": "1-10",
+    "predicted": "10-100",
+    "questions": 11
+   },
+   {
+    "true": "10-100",
+    "predicted": "0",
+    "questions": 3
+   },
+   {
+    "true": "10-100",
+    "predicted": "1-10",
+    "questions": 61
+   },
+   {
+    "true": "10-100",
+    "predicted": "10-100",
+    "questions": 113
+   },
+   {
+    "true": "10-100",
+    "predicted": "100-1000",
+    "questions": 5
+   },
+   {
+    "true": "100-1000",
+    "predicted": "0",
+    "questions": 1
+   },
+   {
+    "true": "100-1000",
+    "predicted": "1-10",
+    "questions": 6
+   },
+   {
+    "true": "100-1000",
+    "predicted": "10-100",
+    "questions": 46
+   },
+   {
+    "true": "100-1000",
+    "predicted": "100-1000",
+    "questions": 65
+   },
+   {
+    "true": ">1000",
+    "predicted": "100-1000",
+    "questions": 16
+   },
+   {
+    "true": ">1000",
+    "predicted": ">1000",
+    "questions": 7
+   }
+  ],
+  "presence": [
+   {
+    "true": "no",
+    "predicted": "no",
+    "questions": 98
+   },
+   {
+    "true": "no",
+    "predicted": "yes",
+    "questions": 42
+   },
+   {
+    "true": "yes",
+    "predicted": "no",
+    "questions": 6
+   },
+   {
+    "true": "yes",
+    "predicted": "yes",
+    "questions": 438
+   }
+  ],
+  "rural_urban": [
+   {
+    "true": "rural",
+    "predicted": "rural",
+    "questions": 12
+   },
+   {
+    "true": "urban",
+    "predicted": "rural",
+    "questions": 4
+   },
+   {
+    "true": "urban",
+    "predicted": "urban",
+    "questions": 6
+   }
+  ]
+ }
+}

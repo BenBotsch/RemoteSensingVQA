@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Remote Sensing VQA"
+abstract: >-
+  LoRA fine-tuning of a small vision-language model for questions about satellite images,
+  measured against the base model and against a baseline that never sees the image.
+type: software
+authors:
+  - given-names: Benny
+    family-names: Botsch
+version: 0.1.0
+license: MIT
+keywords:
+  - visual question answering
+  - remote sensing
+  - LoRA
+  - vision-language model
+references:
+  - type: article
+    authors:
+      - family-names: Lobry
+        given-names: Sylvain
+      - family-names: Marcos
+        given-names: Diego
+      - family-names: Murray
+        given-names: Jesse
+      - family-names: Tuia
+        given-names: Devis
+    title: "RSVQA: Visual Question Answering for Remote Sensing Data"
+    journal: IEEE Transactions on Geoscience and Remote Sensing
+    volume: 58
+    issue: 12
+    start: 8555
+    end: 8566
+    year: 2020
+    doi: 10.1109/TGRS.2020.2988782

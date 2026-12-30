@@ -1,0 +1,253 @@
+{
+ "questions": 10004,
+ "images": 100,
+ "runs": [
+  {
+   "name": "most-frequent",
+   "accuracy": 0.5749,
+   "interval_95": [
+    0.5638,
+    0.5853
+   ],
+   "accuracy_by_type": {
+    "comp": 0.6674,
+    "count": 0.2738,
+    "presence": 0.7503,
+    "rural_urban": 0.56
+   }
+  },
+  {
+   "name": "zero-shot",
+   "accuracy": 0.4941,
+   "interval_95": [
+    0.481,
+    0.5072
+   ],
+   "accuracy_by_type": {
+    "comp": 0.6442,
+    "count": 0.2952,
+    "presence": 0.4853,
+    "rural_urban": 0.61
+   },
+   "median_seconds_per_question": 0.365,
+   "gpu": "NVIDIA GeForce RTX 3050 and Quadro RTX 4000"
+  },
+  {
+   "name": "lora-1pct",
+   "accuracy": 0.7092,
+   "interval_95": [
+    0.6997,
+    0.718
+   ],
+   "accuracy_by_type": {
+    "comp": 0.8541,
+    "count": 0.4014,
+    "presence": 0.825,
+    "rural_urban": 0.56
+   },
+   "median_seconds_per_question": 0.348,
+   "gpu": "Quadro RTX 4000"
+  },
+  {
+   "name": "lora-10pct",
+   "accuracy": 0.8218,
+   "interval_95": [
+    0.8116,
+    0.8323
+   ],
+   "accuracy_by_type": {
+    "comp": 0.8913,
+    "count": 0.6563,
+    "presence": 0.8904,
+    "rural_urban": 0.89
+   },
+   "median_seconds_per_question": 0.458,
+   "gpu": "Quadro RTX 4000"
+  }
+ ],
+ "gains": [
+  {
+   "run": "zero-shot",
+   "over": "most-frequent",
+   "difference": -0.0808,
+   "interval_95": [
+    -0.1004,
+    -0.0609
+   ]
+  },
+  {
+   "run": "lora-1pct",
+   "over": "zero-shot",
+   "difference": 0.2151,
+   "interval_95": [
+    0.198,
+    0.2314
+   ]
+  },
+  {
+   "run": "lora-10pct",
+   "over": "lora-1pct",
+   "difference": 0.1126,
+   "interval_95": [
+    0.1042,
+    0.1216
+   ]
+  }
+ ],
+ "focus": "lora-10pct",
+ "answers": {
+  "comp": [
+   {
+    "true": "no",
+    "predicted": "no",
+    "questions": 2512
+   },
+   {
+    "true": "no",
+    "predicted": "yes",
+    "questions": 159
+   },
+   {
+    "true": "yes",
+    "predicted": "no",
+    "questions": 276
+   },
+   {
+    "true": "yes",
+    "predicted": "yes",
+    "questions": 1055
+   }
+  ],
+  "count": [
+   {
+    "true": "0",
+    "predicted": "0",
+    "questions": 633
+   },
+   {
+    "true": "0",
+    "predicted": "1-10",
+    "questions": 113
+   },
+   {
+    "true": "0",
+    "predicted": "10-100",
+    "questions": 7
+   },
+   {
+    "true": "1-10",
+    "predicted": "0",
+    "questions": 170
+   },
+   {
+    "true": "1-10",
+    "predicted": "1-10",
+    "questions": 557
+   },
+   {
+    "true": "1-10",
+    "predicted": "10-100",
+    "questions": 80
+   },
+   {
+    "true": "10-100",
+    "predicted": "0",
+    "questions": 9
+   },
+   {
+    "true": "10-100",
+    "predicted": "1-10",
+    "questions": 292
+   },
+   {
+    "true": "10-100",
+    "predicted": "10-100",
+    "questions": 512
+   },
+   {
+    "true": "10-100",
+    "predicted": "100-1000",
+    "questions": 31
+   },
+   {
+    "true": "100-1000",
+    "predicted": "0",
+    "questions": 5
+   },
+   {
+    "true": "100-1000",
+    "predicted": "1-10",
+    "questions": 43
+   },
+   {
+    "true": "100-1000",
+    "predicted": "10-100",
+    "questions": 184
+   },
+   {
+    "true": "100-1000",
+    "predicted": "100-1000",
+    "questions": 200
+   },
+   {
+    "true": ">1000",
+    "predicted": "10-100",
+    "questions": 2
+   },
+   {
+    "true": ">1000",
+    "predicted": "100-1000",
+    "questions": 77
+   },
+   {
+    "true": ">1000",
+    "predicted": ">1000",
+    "questions": 32
+   }
+  ],
+  "presence": [
+   {
+    "true": "no",
+    "predicted": "no",
+    "questions": 459
+   },
+   {
+    "true": "no",
+    "predicted": "yes",
+    "questions": 279
+   },
+   {
+    "true": "yes",
+    "predicted": "no",
+    "questions": 45
+   },
+   {
+    "true": "yes",
+    "predicted": "yes",
+    "questions": 2172
+   }
+  ],
+  "rural_urban": [
+   {
+    "true": "rural",
+    "predicted": "rural",
+    "questions": 51
+   },
+   {
+    "true": "rural",
+    "predicted": "urban",
+    "questions": 5
+   },
+   {
+    "true": "urban",
+    "predicted": "rural",
+    "questions": 6
+   },
+   {
+    "true": "urban",
+    "predicted": "urban",
+    "questions": 38
+   }
+  ]
+ }
+}
