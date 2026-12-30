@@ -36,4 +36,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - run: uv export --frozen --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
-      - run: uvx pip-audit --requirement "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip
+      # Checked on 2026-12-30: none of these is reachable from this code, which only loads the pinned
+      # revision of Qwen2-VL. New advisories still fail the job. Drop an entry once a fixed version
+      # is in the lockfile; transformers stays below 5, see AGENTS.md.
+      # pillow, no fixed release yet:
+      #   CVE-2026-137940  ImageMath division, not used
+      # transformers:
+      #   PYSEC-2025-217   X-CLIP checkpoint conversion, not used
+      #   PYSEC-2026-2288  Trainer with torch < 2.6; own training loop and a newer torch
+      #   PYSEC-2026-2289  crafted config.json; the pinned one does not have the field
+      #   PYSEC-2026-2290  LightGlue models, not used
+      #   PYSEC-2026-3929  crafted chat template names on saving a tokenizer; only the adapter is saved
+      #   PYSEC-2026-4174  custom_generate code of a model repository; the pinned one has none
+      #   CVE-2026-145808  `transformers serve`, not used
+      - run: >-
+          uvx pip-audit --requirement "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip
+          --ignore-vuln CVE-2026-137940
+          --ignore-vuln PYSEC-2025-217
+          --ignore-vuln PYSEC-2026-2288
+          --ignore-vuln PYSEC-2026-2289
+          --ignore-vuln PYSEC-2026-2290
+          --ignore-vuln PYSEC-2026-3929
+          --ignore-vuln PYSEC-2026-4174
+          --ignore-vuln CVE-2026-145808
